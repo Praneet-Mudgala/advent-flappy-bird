@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dwmgf8coerq37"]
+
+[ext_resource type="Script" uid="uid://dnawxhah4wvh4" path="res://scenes/bird.gd" id="1_kqhkv"]
+[ext_resource type="Texture2D" uid="uid://bvpgt3w2hdvll" path="res://assets/flappyFlap.png" id="2_hq4t0"]
+[ext_resource type="Texture2D" uid="uid://dllbcc2oyq1wp" path="res://assets/flappyIdle.png" id="3_twsrt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b7mtg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hq4t0")
+}],
+"loop": 0,
+"name": &"Flap",
+"speed": 1.3
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_twsrt")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3po83"]
+radius = 6.5
+
+[node name="Bird" type="CharacterBody2D" unique_id=1055805672]
+script = ExtResource("1_kqhkv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=765423401]
+sprite_frames = SubResource("SpriteFrames_b7mtg")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=797415398]
+shape = SubResource("CircleShape2D_3po83")

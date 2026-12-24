@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dv1eutf0iv7h4"]
+
+[ext_resource type="Texture2D" uid="uid://dyq4mfausi6pf" path="res://assets/marker1.png" id="1_hy4mp"]
+[ext_resource type="Script" uid="uid://dnvgmg1bvcx01" path="res://scenes/marker.gd" id="1_plg8q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8p0di"]
+
+[node name="Marker" type="Area2D" unique_id=217266422]
+process_mode = 3
+script = ExtResource("1_plg8q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1502578609]
+texture = ExtResource("1_hy4mp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1109911169]
+shape = SubResource("CircleShape2D_8p0di")
+
+[node name="NameLabel" type="Label" parent="." unique_id=945459174]
+offset_left = -19.0
+offset_top = -13.0
+offset_right = 21.0
+offset_bottom = 10.0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 5
+text = "NAME"
+horizontal_alignment = 1

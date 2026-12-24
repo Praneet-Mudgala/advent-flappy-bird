@@ -21,10 +21,10 @@ func _ready():
 	input_event.connect(_on_input_event)
 
 
-func setup(symbol_name: String, name: String, message: String):
-	player_name = name
+func setup(symbol_name: String, p_name: String, message: String):
+	player_name = p_name
 	message_text = message
-	name_label.text = name
+	name_label.text = p_name
 	if textures.has(symbol_name):
 		sprite.texture = textures[symbol_name]
 	else:

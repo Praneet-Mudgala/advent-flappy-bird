@@ -1,25 +1,32 @@
 [gd_scene format=3 uid="uid://wcnrt3nrc2lf"]
 
+[ext_resource type="Script" uid="uid://hfevri57ynnk" path="res://scenes/main.gd" id="1_85g3d"]
 [ext_resource type="Texture2D" uid="uid://dfkr6b47vbssg" path="res://assets/background.png" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cdwqqgyv12x3k" path="res://scenes/pipe.tscn" id="2_choun"]
 [ext_resource type="PackedScene" uid="uid://dwmgf8coerq37" path="res://scenes/bird.tscn" id="2_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://dyq4mfausi6pf" path="res://assets/marker1.png" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://dv1eutf0iv7h4" path="res://scenes/marker.tscn" id="3_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://dyqdtjgxvndu0" path="res://assets/marker2.png" id="4_85g3d"]
 [ext_resource type="Texture2D" uid="uid://cno7r2nfwf7k6" path="res://assets/marker3.png" id="5_choun"]
 [ext_resource type="Texture2D" uid="uid://bh30cshghjnp" path="res://assets/marker4.png" id="6_ya4ey"]
 
 [node name="Main" type="Node2D" unique_id=1771786448]
 process_mode = 3
+script = ExtResource("1_85g3d")
+pipe_scene = ExtResource("2_choun")
+marker_scene = ExtResource("3_ya4ey")
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=328595406]
+[node name="Background" type="Parallax2D" parent="." unique_id=328595406]
 repeat_size = Vector2(640, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1455534312]
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1455534312]
 position = Vector2(320, 180)
 texture = ExtResource("1_tefeu")
 
 [node name="MarkerContainer" type="Node2D" parent="." unique_id=287435299]
 
 [node name="Bird" parent="." unique_id=1055805672 instance=ExtResource("2_o6xl0")]
+process_mode = 1
 position = Vector2(140, 180)
 scale = Vector2(2, 2)
 
@@ -41,16 +48,15 @@ theme_override_constants/outline_size = 5
 text = "Distance: 0m"
 
 [node name="PauseHintLabel" type="Label" parent="UI" unique_id=1430014091]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -85.0
-offset_bottom = 23.0
-grow_horizontal = 0
+offset_top = 21.0
+offset_right = 85.0
+offset_bottom = 44.0
+size_flags_horizontal = 0
 theme_override_constants/outline_size = 5
 text = "P to Pause!"
 
 [node name="ReadBox" type="PanelContainer" parent="UI" unique_id=1755435189]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -58,7 +64,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/ReadBox" unique_id=283671089]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -78,19 +83,27 @@ text = "Distance: 0m"
 layout_mode = 2
 text = "Close"
 
-[node name="DeathPopup" type="PanelContainer" parent="UI/ReadBox" unique_id=1956328389]
-layout_mode = 2
+[node name="DeathPopup" type="PanelContainer" parent="UI" unique_id=1956328389]
+visible = false
+offset_left = 177.0
+offset_top = 164.0
+offset_right = 462.0
+offset_bottom = 195.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TitleLabel" type="Label" parent="UI/ReadBox/DeathPopup" unique_id=796250819]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DeathPopup" unique_id=1098642528]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="UI/DeathPopup/VBoxContainer" unique_id=796250819]
 layout_mode = 2
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 18
 text = "You crashed! Leave your marker."
 
-[node name="SymbolOption" type="OptionButton" parent="UI/ReadBox/DeathPopup" unique_id=893958530]
+[node name="SymbolOption" type="OptionButton" parent="UI/DeathPopup/VBoxContainer" unique_id=893958530]
 layout_mode = 2
+selected = 0
 item_count = 4
 popup/item_0/text = "Tree"
 popup/item_0/icon = ExtResource("3_tipki")
@@ -105,20 +118,20 @@ popup/item_3/text = "Gingerbread Man"
 popup/item_3/icon = ExtResource("6_ya4ey")
 popup/item_3/id = 3
 
-[node name="NameInput" type="LineEdit" parent="UI/ReadBox/DeathPopup" unique_id=143855668]
+[node name="NameInput" type="LineEdit" parent="UI/DeathPopup/VBoxContainer" unique_id=143855668]
 layout_mode = 2
 placeholder_text = "Name (10)"
 max_length = 10
 
-[node name="MessageInput" type="LineEdit" parent="UI/ReadBox/DeathPopup" unique_id=64651437]
+[node name="MessageInput" type="LineEdit" parent="UI/DeathPopup/VBoxContainer" unique_id=64651437]
 layout_mode = 2
 placeholder_text = "Message (100)"
 max_length = 100
 
-[node name="SubmitButton" type="Button" parent="UI/ReadBox/DeathPopup" unique_id=539530550]
+[node name="SubmitButton" type="Button" parent="UI/DeathPopup/VBoxContainer" unique_id=539530550]
 layout_mode = 2
 text = "Place Marker"
 
-[node name="RestartButton" type="Button" parent="UI/ReadBox/DeathPopup" unique_id=1049576699]
+[node name="RestartButton" type="Button" parent="UI/DeathPopup/VBoxContainer" unique_id=1049576699]
 layout_mode = 2
 text = "Skip"

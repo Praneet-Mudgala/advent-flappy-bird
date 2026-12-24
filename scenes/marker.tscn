@@ -10,17 +10,21 @@ process_mode = 3
 script = ExtResource("1_plg8q")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1502578609]
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("1_hy4mp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1109911169]
+scale = Vector2(2.5, 2.5)
 shape = SubResource("CircleShape2D_8p0di")
 
 [node name="NameLabel" type="Label" parent="." unique_id=945459174]
-offset_left = -19.0
-offset_top = -13.0
-offset_right = 21.0
-offset_bottom = 10.0
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+offset_left = -51.0
+offset_top = -36.0
+offset_right = 49.0
+offset_bottom = -12.0
 theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 5
+theme_override_font_sizes/font_size = 17
 text = "NAME"
 horizontal_alignment = 1

@@ -4,12 +4,12 @@ This combines the Day 2 and Day 7 missions.
 
 This is classic flappy bird, except you can now leave a memorial grave for your bird! When you die, you can leave a marker by choosing a symbol, writing your name, and writing a message. Then, when you or any other players get to that spot, they can see your marker with your name. If you pause, you can click on a marker to see the message!
 
-Play the game here!: 
+Play the game here!: https://shadowgames23.itch.io/flappy-bird
 
 ## Controls
 W / Up-Arrow / Space: Jump
 P: Pause
-Mouse Button: Press a marker while paused to view t
+Mouse Button: Press a marker while paused to view it
 
 ## Credits
 This is a recreation of the game Flappy Bird.
